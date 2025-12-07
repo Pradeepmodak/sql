@@ -1,0 +1,60 @@
+## 1280. Students and Examinations (MySQL)
+https://leetcode.com/problems/students-and-examinations/?envType=study-plan-v2&envId=top-sql-50
+### 🔹 Problem Summary
+
+**Tables:**
+
+**Students**
+| student_id | student_name |
+|-----------:|--------------|
+
+**Subjects**
+| subject_name |
+|--------------|
+
+**Examinations**
+| student_id | subject_name |
+|-----------:|--------------|
+
+---
+
+- Every student should take **every subject**.
+- `Examinations` may contain **duplicates** (same student & subject multiple times).
+- We need to return, for **each student–subject pair**:
+  - `student_id`
+  - `student_name`
+  - `subject_name`
+  - `attended_exams` → count of how many times the student attended that subject
+
+---
+
+### 💡 Approach
+
+1️⃣ `CROSS JOIN` → All student–subject combinations  
+2️⃣ `LEFT JOIN` → Include students who never attended a subject  
+3️⃣ `COUNT()` → Count attendance for each pair  
+4️⃣ `GROUP BY` required columns  
+5️⃣ Order by **student_id**, **subject_name**
+
+---
+
+### ✅ SQL Solution
+
+```sql
+SELECT
+    s.student_id,
+    s.student_name,
+    sub.subject_name,
+    COUNT(e.subject_name) AS attended_exams
+FROM Students AS s
+CROSS JOIN Subjects AS sub
+LEFT JOIN Examinations AS e
+    ON s.student_id = e.student_id
+   AND sub.subject_name = e.subject_name
+GROUP BY
+    s.student_id,
+    s.student_name,
+    sub.subject_name
+ORDER BY
+    s.student_id,
+    sub.subject_name;
