@@ -1,0 +1,61 @@
+# 📊 LeetCode 1661: Average Time of Process per Machine
+
+## ❓ **Question**
+Calculate average processing time per machine where:
+- Processing time = `(end_timestamp - start_timestamp)` for each process
+- Average across all processes per machine
+- Round to **3 decimal places**
+- Output: `machine_id` and `processing_time`
+
+---
+
+## ✅ **Answer**
+
+### **Solution 1: Self-Join (Best Practice)**
+```sql
+SELECT 
+    a1.machine_id,
+    ROUND(AVG(a2.timestamp - a1.timestamp), 3) AS processing_time
+FROM activity a1 
+INNER JOIN activity a2 ON
+    a1.machine_id = a2.machine_id 
+    AND a1.process_id = a2.process_id
+    AND a1.activity_type = 'start' 
+    AND a2.activity_type = 'end'
+GROUP BY a1.machine_id;
+```
+
+### **Solution 2: CASE Aggregation (Optimized)**
+```sql
+SELECT 
+    machine_id,
+    ROUND(AVG(
+        MAX(CASE WHEN activity_type = 'end' THEN timestamp END) -
+        MIN(CASE WHEN activity_type = 'start' THEN timestamp END)
+    ), 3) AS processing_time
+FROM activity
+GROUP BY machine_id, process_id;
+```
+
+---
+
+## ⚡ **Quick Fixes for Common Errors**
+
+| Error | Fix |
+|-------|-----|
+| `a1.machine_id=a2.machine_id & ...` | Use `AND` not `&` |
+| `activity_type="start"` | Use `'start'` with single quotes |
+| Missing `GROUP BY` | Add `GROUP BY machine_id` |
+| Wrong rounding | Use `ROUND(..., 3)` for 3 decimals |
+
+---
+
+## 🎯 **Key Points**
+- **Join** each start with its matching end using `(machine_id, process_id)`
+- **Calculate** difference: `end_time - start_time`
+- **Average** per machine with `AVG()` and `GROUP BY machine_id`
+- **Round** to 3 decimal places with `ROUND(..., 3)`
+
+---
+
+**📌 Pattern:** Self-join → Time difference → Aggregate → Format
