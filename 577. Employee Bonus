@@ -1,0 +1,69 @@
+## 📌 LeetCode 577 — Employee Bonus (MySQL)
+
+### 📝 Problem Summary
+
+We have **two tables**:
+
+**Employee**
+| empId | name | supervisor | salary |
+
+**Bonus**
+| empId | bonus |
+
+We must report:
+
+* Employees who **have a bonus < 1000**
+* OR employees who **do not have any bonus**
+
+Return:
+`name`, `bonus`
+
+---
+
+### ⭐ Key SQL Concept
+
+Use **LEFT JOIN**:
+
+* Keeps **all employees**
+* Bonus becomes **NULL** if not matched
+
+Then filter for either:
+
+* `bonus < 1000`
+* OR `bonus IS NULL`
+
+---
+
+### ✅ Final SQL Query
+
+```sql
+SELECT e.name, b.bonus 
+FROM Employee AS e
+LEFT JOIN Bonus AS b 
+    ON e.empId = b.empId
+WHERE b.bonus < 1000 
+   OR b.bonus IS NULL;
+```
+
+---
+
+### ✔ Output Example
+
+| name | bonus |
+| ---- | ----- |
+| Brad | NULL  |
+| John | NULL  |
+| Dan  | 500   |
+
+---
+
+### 💡 Revision Tips
+
+| Technique                   | Why used                                  |
+| --------------------------- | ----------------------------------------- |
+| LEFT JOIN                   | Include employees without bonus           |
+| `bonus IS NULL`             | Detect employees missing from Bonus table |
+| Conditional filter in WHERE | Business logic for bonus criteria         |
+
+---
+
