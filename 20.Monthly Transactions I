@@ -55,3 +55,9 @@ sum(case when state='approved' then amount else 0 end) as approved_total_amount
 from transactions
 group by
 month,country
+
+🔍 2. How GROUP BY works here
+
+GROUP BY month, country means:
+
+Put all rows that have the SAME (month, country) combination into one group.
